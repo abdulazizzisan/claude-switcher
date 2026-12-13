@@ -31,7 +31,7 @@ fn main() -> Result<()> {
 
     let claude_config_dir = claude_settings
         .get("configDir")
-        .ok_or_else(|| eyre!("Unable to get configDir"))?;
+        .unwrap_or_else(|| claude_settings.append("configDir", json!("~/.claude")));
 
     claude_config_dir.set_value(json!(claude_config_dir_name));
 
